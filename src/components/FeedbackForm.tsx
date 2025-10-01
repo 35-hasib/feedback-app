@@ -17,7 +17,6 @@ export default function FeedbackForm({ onFeedbackSubmit }: FeedbackFormProps) {
   const [message, setMessage] = useState<string>('');
   const [isMounted, setIsMounted] = useState<boolean>(false);
 
-  // Ensure this only runs on client side
   useEffect(() => {
     setIsMounted(true);
   }, []);
@@ -54,6 +53,8 @@ export default function FeedbackForm({ onFeedbackSubmit }: FeedbackFormProps) {
         setMessage(data.error || 'Error submitting feedback. Please try again.');
       }
     } catch (error) {
+      // Use the error variable
+      console.error('Submission error:', error);
       setMessage('Error submitting feedback. Please try again.');
     } finally {
       setSubmitting(false);
@@ -82,7 +83,7 @@ export default function FeedbackForm({ onFeedbackSubmit }: FeedbackFormProps) {
 
   return (
     <div className="bg-gray-1000 rounded-lg shadow-md p-6">
-      <h2 className="text-2xl font-semibold text-gray-200 mb-6">
+      <h2 className="text-2xl font-semibold text-gray-300 mb-6">
         Share Your Feedback
       </h2>
       
@@ -98,8 +99,12 @@ export default function FeedbackForm({ onFeedbackSubmit }: FeedbackFormProps) {
             value={formData.name}
             onChange={handleChange}
             required
-            className="w-full px-3 py-2 border text-gray-300 border-gray-500 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-transparent"
+            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             placeholder="Enter your name"
+            autoComplete="name"
+            data-lpignore="true"
+            data-form-type="other"
+            suppressHydrationWarning
           />
         </div>
 
@@ -114,11 +119,12 @@ export default function FeedbackForm({ onFeedbackSubmit }: FeedbackFormProps) {
             value={formData.email}
             onChange={handleChange}
             required
-            className="w-full px-3 py-2 text-gray-300 border border-gray-500 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-transparent"
+            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             placeholder="Enter your email"
             autoComplete="email"
             data-lpignore="true"
             data-form-type="other"
+            suppressHydrationWarning
           />
         </div>
 
@@ -133,9 +139,10 @@ export default function FeedbackForm({ onFeedbackSubmit }: FeedbackFormProps) {
             onChange={handleChange}
             required
             rows={4}
-            className="w-full px-3 py-2 border text-gray-300 border-gray-500 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-transparent"
+            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             placeholder="Share your thoughts..."
             data-lpignore="true"
+            suppressHydrationWarning
           ></textarea>
         </div>
 

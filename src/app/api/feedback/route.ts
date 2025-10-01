@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Feedback, FeedbackFormData } from '../../../types/feedback';
 
-// In-memory storage (for demo purposes)
-let feedbackStorage: Feedback[] = [];
+// In-memory storage (for demo purposes) - changed to const
+const feedbackStorage: Feedback[] = [];
 
 export async function GET(): Promise<NextResponse<Feedback[] | { error: string }>> {
   try {
@@ -13,6 +13,8 @@ export async function GET(): Promise<NextResponse<Feedback[] | { error: string }
     
     return NextResponse.json(sortedFeedback);
   } catch (error) {
+    // Use the error variable
+    console.error('Error fetching feedback:', error);
     return NextResponse.json(
       { error: 'Failed to fetch feedback' },
       { status: 500 }
@@ -54,6 +56,7 @@ export async function POST(request: NextRequest): Promise<NextResponse<Feedback 
 
     return NextResponse.json(newFeedback, { status: 201 });
   } catch (error) {
+    // Use the error variable
     console.error('Error submitting feedback:', error);
     return NextResponse.json(
       { error: 'Failed to submit feedback' },
